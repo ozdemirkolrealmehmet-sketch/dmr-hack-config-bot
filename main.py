@@ -13,7 +13,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def announce(context: ContextTypes.DEFAULT_TYPE):
     await context.bot.send_message(
         chat_id=CHANNEL,
-        text="🔥 DMR HACK CONFIG\n\nYeni paylaşımlar için kanalımızı takip et!"
+        text="🔥 DMR HACK CONFIG 🔥\n\nYeni paylaşımlar için kanalımızı takip et!"
     )
 
 async def post_init(app):
