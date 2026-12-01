@@ -1,37 +1,31 @@
 importos
 fromtelegram importUpdate
-fromtelegram.ext importApplication, CommandHandler, ContextTypes
+fromtelegram extimport Application, CommandHandler, ContextTypes
 
-TOKEN = os.environ.get("BOT_TOKEN", "").strip()
-CHANNEL = "@dmrhackconfig"
+TOKEN = osenviron getBOTTOKENstrip
+CHANNEL = @dmrhackconfig
 
-asyncdef start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-awaitupdate.message.reply_text(
-"🔥 DMR HACK CONFIG kanalına hoş geldin!"
-)
+asyncdefstartupdate: Update, context: ContextTypeDEFAULT_TYPE):
+    awaitupdatemessagereplytext
+    DMR HACK CONFIG kanalına hoş geldin!")
 
-asyncdef announce(context: ContextTypes.DEFAULT_TYPE):
-awaitcontext.bot.send_message(
-chat_id=CHANNEL,
-text="🔥 DMR HACK CONFIG\n\nYeni paylaşımlar için kanalımızı takip et!"
-)
+asyncdefannouncecontext: ContextTypesDEFAULT_TYPE):
+    awaitcontextbotsendmessage
+        chat_id=CHANNEL,
+        text=DMR HACK CONFIG\n\nYeni paylaşımlar için kanalımızı takip et!"
+    )
 
-defmain():
-ifnot TOKEN:
-raiseValueError("BOT_TOKEN bulunamadı!")
+defmain:
+    ifnotTOKEN:
+        raiseValueErrorBOT_TOKEN bulunamadı!")
 
-app = Application.builder().token(TOKEN).build()
+    app = ApplicationbuildertokenTOKENbuild
+    appaddhandlerCommandHandlerstartstart))
 
-app.add_handler(CommandHandler("start", start))
+    appjobqueuerunrepeating
+        announce,
+        interval21600,
+        first10
+    )
 
-app.job_queue.run_repeating(
-    announce,
-    interval=21600,
-    first=10
-)
-
-print("DMR HACK CONFIG BOT çalışıyor!")
-app.run_polling()
-
-ifname == "main":
-main()
+    printDMR HACK CONFIG BOT çalış
